@@ -1,3 +1,4 @@
+import { runSyncManufacturingBreakdown } from '../tasks/syncManufacturingBreakdown/index.js';
 import { runUpdateInventory } from '../tasks/updateInventory/index.js';
 import { runUpdateDimensions } from '../tasks/updateDimensions/index.js';
 import { runLivedashPush } from '../tasks/livedashPush/index.js';
@@ -54,5 +55,12 @@ export const SCHEDULED_JOBS: ScheduledJob[] = [
     enabled: true,
     run: runStylesAge,
   },
+  {
+    id: 'sync-manufacturing-breakdown',
+    name: 'Sync Manufacturing Breakdown',
+    cronExpression: '59 23 * * *', // Every day at 11:59 PM
+    description: 'Extracts daily manufacturing cost breakdown snapshots from Estilos.dbo.CostoTotales and pushes to Rentabilidad API',
+    enabled: true,
+    run: runSyncManufacturingBreakdown,
+  },
 ];
-

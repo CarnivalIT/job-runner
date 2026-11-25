@@ -10,6 +10,7 @@ consumers:
   - "src/tasks/updateInventory/*"
   - "src/tasks/updateDimensions/*"
   - "src/tasks/logbookUpdateDB/*"
+  - "src/tasks/syncManufacturingBreakdown/*"
 ---
 
 # ARCH-02: MSSQL Database Connection Engine
@@ -54,7 +55,7 @@ Located in [`src/config/database.ts`](file:///home/osvaldev/Documents/carnival/j
 
 ### `DatabaseTarget` Type
 ```typescript
-export type DatabaseTarget = 'CTRLINVENT';
+export type DatabaseTarget = 'CTRLINVENT' | 'ESTILOS';
 ```
 *(Note: Additional targets such as `AX` and `SQL` can be restored in `getDatabaseConfig` as multi-server requirements evolve).*
 
@@ -86,10 +87,14 @@ Mapped through [`src/config/env.ts`](file:///home/osvaldev/Documents/carnival/jo
 
 | Variable | Config Key | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `CTRL_DB_USER` | `ENV.DB.CTRL_DB_USER` | `'root'` | MSSQL authentication username |
-| `CTRL_DB_PASSWORD` | `ENV.DB.CTRL_DB_PASSWORD` | `''` | MSSQL authentication password |
-| `CTRL_DB_SERVER` | `ENV.DB.CTRL_DB_SERVER` | `'localhost'` | MSSQL host IP or hostname |
-| `CTRL_DB_DATABASE` | `ENV.DB.CTRL_DB_DATABASE` | `'test'` | Default database name |
+| `CTRL_DB_USER` | `ENV.DB.CTRL_DB_USER` | `'root'` | MSSQL authentication username (`CTRLINVENT`) |
+| `CTRL_DB_PASSWORD` | `ENV.DB.CTRL_DB_PASSWORD` | `''` | MSSQL authentication password (`CTRLINVENT`) |
+| `CTRL_DB_SERVER` | `ENV.DB.CTRL_DB_SERVER` | `'localhost'` | MSSQL host IP or hostname (`CTRLINVENT`) |
+| `CTRL_DB_DATABASE` | `ENV.DB.CTRL_DB_DATABASE` | `'test'` | Default database name (`CTRLINVENT`) |
+| `DB_USER` | `ENV.DB.SQL_USER` | `ENV.DB.CTRL_DB_USER` | MSSQL authentication username (`ESTILOS`) |
+| `DB_PASSWORD` | `ENV.DB.SQL_PASSWORD` | `ENV.DB.CTRL_DB_PASSWORD` | MSSQL authentication password (`ESTILOS`) |
+| `DB_SERVER_SQL` | `ENV.DB.SERVER_SQL` | `'server'` | MSSQL host IP or hostname (`ESTILOS`) |
+| `DB_DATABASE_ESTILOS` | `ENV.DB.DATABASE_ESTILOS` | `'Estilos'` | Database name for style manufacturing costs |
 
 ---
 

@@ -20,9 +20,12 @@ export const ENV = {
     SERVER_AX: process.env.DB_SERVER_AX || 'server',
     DATABASE_AX: process.env.DB_DATABASE_AX || 'database',
 
-    // Local Tracking Server
+    // Local Tracking Server & Estilos
+    SQL_USER: process.env.DB_USER || process.env.CTRL_DB_USER || 'root',
+    SQL_PASSWORD: process.env.DB_PASSWORD || process.env.CTRL_DB_PASSWORD || '',
     SERVER_SQL: process.env.DB_SERVER_SQL || 'server',
     DATABASE_SQL: process.env.DB_DATABASE_SQL || 'database',
+    DATABASE_ESTILOS: process.env.DB_DATABASE_ESTILOS || 'Estilos',
   },
 
   // API Endpoints
@@ -38,5 +41,13 @@ export const ENV = {
 
     STYLES_AGE_URL: process.env.STYLES_AGE_API_URL || 'http://localhost:3000/api/inventory/styles-age',
     STYLES_AGE_TOKEN: process.env.STYLES_AGE_API_TOKEN || process.env.API_AUTH_TOKEN || 'carnival-styles-age-super-secret-token',
+
+    MANUFACTURING_BREAKDOWN_URL:
+      process.env.MANUFACTURING_BREAKDOWN_API_URL ||
+      'http://localhost:3014/api/next-year-simulator/manufacturing-breakdown',
+    MANUFACTURING_BREAKDOWN_SYNC_KEY:
+      process.env.MANUFACTURING_BREAKDOWN_SYNC_KEY ||
+      process.env.LIVEDASH_SYNC_KEY ||
+      'livedash-secret-key',
   }
 } as const;

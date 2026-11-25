@@ -9,7 +9,7 @@ const commonConfig: Partial<mssql.config> = {
   },
 };
 
-export type DatabaseTarget = 'CTRLINVENT';
+export type DatabaseTarget = 'CTRLINVENT' | 'ESTILOS';
 
 export function getDatabaseConfig(target: DatabaseTarget): mssql.config {
   switch (target) {
@@ -20,6 +20,14 @@ export function getDatabaseConfig(target: DatabaseTarget): mssql.config {
         password: ENV.DB.CTRL_DB_PASSWORD,
         server: ENV.DB.CTRL_DB_SERVER,
         database: ENV.DB.CTRL_DB_DATABASE,
+      };
+    case 'ESTILOS':
+      return {
+        ...commonConfig,
+        user: ENV.DB.SQL_USER,
+        password: ENV.DB.SQL_PASSWORD,
+        server: ENV.DB.SERVER_SQL,
+        database: ENV.DB.DATABASE_ESTILOS,
       };
   }
 }
