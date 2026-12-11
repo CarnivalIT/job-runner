@@ -28,6 +28,7 @@ graph TD
         T4["TASK-04: logbookUpdateDB<br/>(Cron: 0 13,19 * * 1-5)"]
         T5["TASK-05: stylesAge<br/>(Cron: 0 22 * * 5)"]
         T6["TASK-06: syncManufacturingBreakdown<br/>(Cron: 59 23 * * *)"]
+        T7["TASK-07: syncAxBridge<br/>(Cron: 0 5 * * *)"]
     end
 
     subgraph Storage ["Data Sources (MSSQL / HTTP)"]
@@ -35,6 +36,7 @@ graph TD
         MSSQL_AX[("Dynamics AX<br/>ECORESPRODUCT / OVS / SALESTABLE")]
         MSSQL_LOCAL[("SeguimientoPedidos<br/>DetalleOrdenEnvio")]
         MSSQL_ESTILOS[("Estilos (DB_SERVER_SQL)<br/>CostoTotales")]
+        MSSQL_AX_BRIDGE[("AX Bridge (AX_BRIDGE_DB_SERVER)<br/>ccvw_LiquidacionAX / ccvw_DiariosCobro")]
         HTTP_LOCAL["Local Metrics Source<br/>(http://170.1.1.10:8012)"]
     end
 
@@ -44,6 +46,7 @@ graph TD
         API_SYNC["Courier Sync API<br/>(/orders, /order-detail, /order-status)"]
         API_STYLES_AGE["Styles Age API<br/>(STYLES_AGE_API_URL)"]
         API_MFG_BREAKDOWN["Rentabilidad API<br/>(MANUFACTURING_BREAKDOWN_API_URL)"]
+        API_DATA_BRIDGE["Data API Bridge<br/>(DATA_API_BRIDGE_URL)"]
     end
 
     SCHED -.->|Triggers| T1
@@ -52,12 +55,14 @@ graph TD
     SCHED -.->|Triggers| T4
     SCHED -.->|Triggers| T5
     SCHED -.->|Triggers| T6
+    SCHED -.->|Triggers| T7
 
     DB ==>|Injects Pool| T1
     DB ==>|Injects Pool| T2
     DB ==>|Injects Pool| T4
     DB ==>|Injects Pool| T5
     DB ==>|Injects Pool| T6
+    DB ==>|Injects Pool| T7
 
     T1 --- MSSQL_CTRL
     T2 --- MSSQL_AX
@@ -66,6 +71,7 @@ graph TD
     T4 --- MSSQL_LOCAL
     T5 --- MSSQL_CTRL
     T6 --- MSSQL_ESTILOS
+    T7 --- MSSQL_AX_BRIDGE
 
     T1 ==>|POST| API_STYLES
     T2 ==>|POST| API_STYLES
@@ -73,6 +79,7 @@ graph TD
     T4 ==>|POST| API_SYNC
     T5 ==>|POST| API_STYLES_AGE
     T6 ==>|POST| API_MFG_BREAKDOWN
+    T7 ==>|POST| API_DATA_BRIDGE
 
     T1 -.->|Appends| LOG
     T2 -.->|Appends| LOG
@@ -80,6 +87,7 @@ graph TD
     T4 -.->|Appends| LOG
     T5 -.->|Appends| LOG
     T6 -.->|Appends| LOG
+    T7 -.->|Appends| LOG
 ```
 
 ---
@@ -93,7 +101,7 @@ Use this registry to immediately jump to the exact specification you need.
 | Node ID | Subsystem Name | Primary Files | Upstream / Driver | Downstream Consumers |
 | :--- | :--- | :--- | :--- | :--- |
 | [ARCH-01](file:///home/osvaldev/Documents/carnival/job-runner/docs/arch/ARCH-01-SCHEDULER.md) | **Scheduler & Process Lifecycle** | [`src/index.ts`](file:///home/osvaldev/Documents/carnival/job-runner/src/index.ts)<br>[`src/scheduler/*`](file:///home/osvaldev/Documents/carnival/job-runner/src/scheduler/index.ts) | Node.js, `node-cron`, PM2 | All tasks in `src/tasks/*` |
-| [ARCH-02](file:///home/osvaldev/Documents/carnival/job-runner/docs/arch/ARCH-02-DATABASE.md) | **MSSQL Database Engine** | [`src/config/database.ts`](file:///home/osvaldev/Documents/carnival/job-runner/src/config/database.ts)<br>[`src/config/env.ts`](file:///home/osvaldev/Documents/carnival/job-runner/src/config/env.ts) | `mssql` pool driver | `TASK-01`, `TASK-02`, `TASK-04`, `TASK-05`, `TASK-06` |
+| [ARCH-02](file:///home/osvaldev/Documents/carnival/job-runner/docs/arch/ARCH-02-DATABASE.md) | **MSSQL Database Engine** | [`src/config/database.ts`](file:///home/osvaldev/Documents/carnival/job-runner/src/config/database.ts)<br>[`src/config/env.ts`](file:///home/osvaldev/Documents/carnival/job-runner/src/config/env.ts) | `mssql` pool driver | `TASK-01`, `TASK-02`, `TASK-04`, `TASK-05`, `TASK-06`, `TASK-07` |
 | [ARCH-03](file:///home/osvaldev/Documents/carnival/job-runner/docs/arch/ARCH-03-LOGGING.md) | **Logging & Audit Subsystem** | [`src/utils/logger.ts`](file:///home/osvaldev/Documents/carnival/job-runner/src/utils/logger.ts) | Node `fs`, `console` | All tasks and scheduler |
 
 ### Task Specification Nodes (`docs/tasks/`)
@@ -106,6 +114,7 @@ Use this registry to immediately jump to the exact specification you need.
 | [TASK-04](file:///home/osvaldev/Documents/carnival/job-runner/docs/tasks/TASK-04-LOGBOOK-SYNC.md) | **The Courier (Orders & Logistics)** | Standby | `0 13,19 * * 1-5` | [`src/tasks/logbookUpdateDB/*`](file:///home/osvaldev/Documents/carnival/job-runner/src/tasks/logbookUpdateDB/index.ts) | `SYNC_API_URL/orders`, `/order-detail`, `/order-status` |
 | [TASK-05](file:///home/osvaldev/Documents/carnival/job-runner/docs/tasks/TASK-05-STYLES-AGE.md) | **Styles Age Calculation** | Standby | `0 22 * * 5` | [`src/tasks/stylesAge/*`](file:///home/osvaldev/Documents/carnival/job-runner/src/tasks/stylesAge/index.ts) | `STYLES_AGE_API_URL` |
 | [TASK-06](docs/tasks/TASK-06-SYNC-MANUFACTURING-BREAKDOWN.md) | **Sync Manufacturing Breakdown** | Active | `59 23 * * *` | [`src/tasks/syncManufacturingBreakdown/*`](src/tasks/syncManufacturingBreakdown/index.ts) | `MANUFACTURING_BREAKDOWN_API_URL` |
+| [TASK-07](docs/tasks/TASK-07-SYNC-AX-BRIDGE.md) | **Sync AX Bridge (Liquidaciones & Diarios de Cobro)** | Active | `0 5 * * *` | [`src/tasks/syncAxBridge/*`](src/tasks/syncAxBridge/index.ts) | `DATA_API_BRIDGE_URL/api/v1/ingest/ax-sync` |
 
 ---
 
@@ -114,6 +123,7 @@ Use this registry to immediately jump to the exact specification you need.
 All cron intervals operate in the local server timezone during regular Mexican workdays (Monday through Friday):
 
 ```
+05:00 AM  ──► [TASK-07] Sync AX Bridge (Daily full atomic sync of Liquidaciones & Diarios de Cobro)
 06:00 AM  ──► [TASK-02] Update Dimensions (Extracts Master ECORESPRODUCT sizes & colors)
 07:00 AM  ──► [TASK-01] Update Inventory (Morning stock synchronization)
 08:00 AM  ──► [TASK-03] LiveDash Metrics (Runs every 15 min until 07:00 PM)

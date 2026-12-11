@@ -9,7 +9,7 @@ const commonConfig: Partial<mssql.config> = {
   },
 };
 
-export type DatabaseTarget = 'CTRLINVENT' | 'ESTILOS';
+export type DatabaseTarget = 'CTRLINVENT' | 'ESTILOS' | 'AX_BRIDGE';
 
 export function getDatabaseConfig(target: DatabaseTarget): mssql.config {
   switch (target) {
@@ -28,6 +28,14 @@ export function getDatabaseConfig(target: DatabaseTarget): mssql.config {
         password: ENV.DB.SQL_PASSWORD,
         server: ENV.DB.SERVER_SQL,
         database: ENV.DB.DATABASE_ESTILOS,
+      };
+    case 'AX_BRIDGE':
+      return {
+        ...commonConfig,
+        user: ENV.DB.AX_BRIDGE_USER,
+        password: ENV.DB.AX_BRIDGE_PASSWORD,
+        server: ENV.DB.AX_BRIDGE_SERVER,
+        database: ENV.DB.AX_BRIDGE_DB_LIQUIDACION,
       };
   }
 }

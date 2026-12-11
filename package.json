@@ -20,7 +20,8 @@
     "task:livedash": "tsx src/tasks/livedashPush/cli.ts",
     "task:logbook": "tsx src/tasks/logbookUpdateDB/cli.ts",
     "task:styles-age": "tsx src/tasks/stylesAge/cli.ts",
-    "task:sync-manufacturing-breakdown": "tsx src/tasks/syncManufacturingBreakdown/cli.ts"
+    "task:sync-manufacturing-breakdown": "tsx src/tasks/syncManufacturingBreakdown/cli.ts",
+    "task:sync-ax-bridge": "tsx src/tasks/syncAxBridge/cli.ts"
   },
   "keywords": [
     "cron",

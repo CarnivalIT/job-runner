@@ -26,6 +26,13 @@ export const ENV = {
     SERVER_SQL: process.env.DB_SERVER_SQL || 'server',
     DATABASE_SQL: process.env.DB_DATABASE_SQL || 'database',
     DATABASE_ESTILOS: process.env.DB_DATABASE_ESTILOS || 'Estilos',
+
+    // AX Bridge (decoupled dedicated connection & view databases)
+    AX_BRIDGE_USER: process.env.AX_BRIDGE_DB_USER || '',
+    AX_BRIDGE_PASSWORD: process.env.AX_BRIDGE_DB_PASSWORD || '',
+    AX_BRIDGE_SERVER: process.env.AX_BRIDGE_DB_SERVER || '',
+    AX_BRIDGE_DB_LIQUIDACION: process.env.AX_BRIDGE_DB_LIQUIDACION || '',
+    AX_BRIDGE_DB_DIARIOS: process.env.AX_BRIDGE_DB_DIARIOS || '',
   },
 
   // API Endpoints
@@ -49,5 +56,8 @@ export const ENV = {
       process.env.MANUFACTURING_BREAKDOWN_SYNC_KEY ||
       process.env.LIVEDASH_SYNC_KEY ||
       'livedash-secret-key',
+
+    DATA_API_BRIDGE_URL: (process.env.DATA_API_BRIDGE_URL || 'http://localhost:8085').replace(/\/+$/, ''),
+    DATA_API_BRIDGE_SYNC_KEY: process.env.DATA_API_BRIDGE_SYNC_KEY || '',
   }
 } as const;

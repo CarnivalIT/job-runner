@@ -11,6 +11,7 @@ consumers:
   - "src/tasks/updateDimensions/*"
   - "src/tasks/logbookUpdateDB/*"
   - "src/tasks/syncManufacturingBreakdown/*"
+  - "src/tasks/syncAxBridge/*"
 ---
 
 # ARCH-02: MSSQL Database Connection Engine
@@ -55,7 +56,7 @@ Located in [`src/config/database.ts`](file:///home/osvaldev/Documents/carnival/j
 
 ### `DatabaseTarget` Type
 ```typescript
-export type DatabaseTarget = 'CTRLINVENT' | 'ESTILOS';
+export type DatabaseTarget = 'CTRLINVENT' | 'ESTILOS' | 'AX_BRIDGE';
 ```
 *(Note: Additional targets such as `AX` and `SQL` can be restored in `getDatabaseConfig` as multi-server requirements evolve).*
 
@@ -95,6 +96,11 @@ Mapped through [`src/config/env.ts`](file:///home/osvaldev/Documents/carnival/jo
 | `DB_PASSWORD` | `ENV.DB.SQL_PASSWORD` | `ENV.DB.CTRL_DB_PASSWORD` | MSSQL authentication password (`ESTILOS`) |
 | `DB_SERVER_SQL` | `ENV.DB.SERVER_SQL` | `'server'` | MSSQL host IP or hostname (`ESTILOS`) |
 | `DB_DATABASE_ESTILOS` | `ENV.DB.DATABASE_ESTILOS` | `'Estilos'` | Database name for style manufacturing costs |
+| `AX_BRIDGE_DB_USER` | `ENV.DB.AX_BRIDGE_USER` | `''` | Dedicated MSSQL username (`AX_BRIDGE`, decoupled) |
+| `AX_BRIDGE_DB_PASSWORD` | `ENV.DB.AX_BRIDGE_PASSWORD` | `''` | Dedicated MSSQL password (`AX_BRIDGE`, decoupled) |
+| `AX_BRIDGE_DB_SERVER` | `ENV.DB.AX_BRIDGE_SERVER` | `''` | Dedicated MSSQL host (`AX_BRIDGE`, decoupled) |
+| `AX_BRIDGE_DB_LIQUIDACION` | `ENV.DB.AX_BRIDGE_DB_LIQUIDACION` | `''` | Database hosting `dbo.ccvw_LiquidacionAX` |
+| `AX_BRIDGE_DB_DIARIOS` | `ENV.DB.AX_BRIDGE_DB_DIARIOS` | `''` | Database hosting `dbo.ccvw_DiariosCobro` |
 
 ---
 

@@ -1,3 +1,4 @@
+import { runSyncAxBridge } from '../tasks/syncAxBridge/index.js';
 import { runSyncManufacturingBreakdown } from '../tasks/syncManufacturingBreakdown/index.js';
 import { runUpdateInventory } from '../tasks/updateInventory/index.js';
 import { runUpdateDimensions } from '../tasks/updateDimensions/index.js';
@@ -62,5 +63,13 @@ export const SCHEDULED_JOBS: ScheduledJob[] = [
     description: 'Extracts daily manufacturing cost breakdown snapshots from Estilos.dbo.CostoTotales and pushes to Rentabilidad API',
     enabled: true,
     run: runSyncManufacturingBreakdown,
+  },
+  {
+    id: 'sync-ax-bridge',
+    name: 'Sync AX Bridge',
+    cronExpression: '0 5 * * *', // Every day at 5:00 AM
+    description: 'Extracts full ccvw_LiquidacionAX and ccvw_DiariosCobro views and pushes atomically to Data API Bridge',
+    enabled: true,
+    run: runSyncAxBridge,
   },
 ];
