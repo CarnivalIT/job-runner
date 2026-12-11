@@ -1,6 +1,8 @@
 import { runSyncManufacturingBreakdown } from './index.js';
 
-runSyncManufacturingBreakdown()
+const fullSync = process.argv.includes('--all');
+
+runSyncManufacturingBreakdown({ fullSync })
   .then(() => {
     process.exit(0);
   })
