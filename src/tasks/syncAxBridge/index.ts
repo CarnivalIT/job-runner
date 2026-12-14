@@ -66,6 +66,7 @@ export async function runSyncAxBridge(): Promise<void> {
 
     const [liqResult, diariosResult] = await Promise.all([
       pool.request().query<RawLiquidacionAXItem>(`
+        SET DATEFORMAT dmy;
         SELECT
           [Cliente],
           [Nota],
@@ -80,6 +81,7 @@ export async function runSyncAxBridge(): Promise<void> {
         FROM [${dbLiquidacion}].dbo.ccvw_LiquidacionAX
       `),
       pool.request().query<RawDiarioCobroItem>(`
+        SET DATEFORMAT dmy;
         SELECT
           [Fecha],
           [NLD],

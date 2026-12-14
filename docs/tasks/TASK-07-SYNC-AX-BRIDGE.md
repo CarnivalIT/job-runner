@@ -61,9 +61,10 @@ sequenceDiagram
 
 ## 4. Extract Contract (Source Database)
 - **Target Pool**: `AX_BRIDGE` (`AX_BRIDGE_DB_SERVER`, credentials `AX_BRIDGE_DB_USER` & `AX_BRIDGE_DB_PASSWORD`)
-- **Source Views** (database names read from `AX_BRIDGE_DB_LIQUIDACION` and `AX_BRIDGE_DB_DIARIOS` and validated as safe SQL identifiers):
+- **Source Views** (database names read from `AX_BRIDGE_DB_LIQUIDACION` and `AX_BRIDGE_DB_DIARIOS` and validated as safe SQL identifiers; `SET DATEFORMAT dmy;` is prepended to ensure compatibility with Spanish-locale date literals inside the SQL Server views such as `'2027-31-12'` in `ccvw_DiariosCobro`):
   1. `[${AX_BRIDGE_DB_LIQUIDACION}].dbo.ccvw_LiquidacionAX`:
      ```sql
+     SET DATEFORMAT dmy;
      SELECT
        [Cliente],
        [Nota],
@@ -79,6 +80,7 @@ sequenceDiagram
      ```
   2. `[${AX_BRIDGE_DB_DIARIOS}].dbo.ccvw_DiariosCobro`:
      ```sql
+     SET DATEFORMAT dmy;
      SELECT
        [Fecha],
        [NLD],
